@@ -571,7 +571,8 @@ func (s *Service) handleDungeonMonsterDeathRequest(
 						}
 						var rewardResult hellPartyRewardResult
 						var rewardErr error
-						if s.options.currentClientVersion == "official-24.9" {
+						// 本服补丁：ROUTE=standard 时让闸门/窗口生效（默认走原生路径）。
+						if s.options.currentClientVersion == "official-24.9" && !hellPartyRewardForceStandardRoute() {
 							rewardResult, rewardErr = currentNativePVFHellReward(rewardRequest)
 						} else {
 							rewardResult, rewardErr = hellPartyRewardRolls(rewardRequest)

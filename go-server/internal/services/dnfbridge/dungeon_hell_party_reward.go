@@ -332,6 +332,11 @@ func hellPartyRewardRolls(request hellPartyRewardRequest) (hellPartyRewardResult
 		return result, nil
 	}
 	chance := int(rate) * hellPartyRewardBaseDropRate / hellPartyRewardChancePercentDivisor
+	// 本服补丁：构建期倍率（文件热读，默认 1）。上限取分母，等价「每抽必中」。
+	chance = int(int64(chance) * hellPartyRewardChanceScale())
+	if chance > hellPartyRewardDropChanceDenominator {
+		chance = hellPartyRewardDropChanceDenominator
+	}
 	result.Chance = chance
 	// 这一次结算期望落地几件史诗（× 1e6）：`抽数 × 命中率 × 窗口`。
 	// 只在闸门真的生效时有意义（其余各档返回 0，绝不假装一个数）。
